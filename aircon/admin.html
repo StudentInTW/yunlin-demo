@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>接單表｜阿德師冷氣水電（示範）</title>
+<meta name="description" content="師傅接單表示範：看今天要去哪幾家、新預約、一鍵打電話或傳 LINE 確認時間。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b3b6b">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d4f8b'/%3E%3Cpath d='M32 13v38M15.5 22.5l33 19M48.5 22.5l-33 19' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+<div class="demo-banner">
+  <div class="wrap demo-banner-in">
+    <span class="demo-banner-text"><i data-icon="eye"></i><strong>這是師傅看到的畫面（示範）</strong></span>
+    <a class="demo-banner-link" href="index.html"><i data-icon="back"></i>回店家網站</a>
+  </div>
+</div>
+
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <div class="brand brand-light">
+      <span class="logo-mark" data-bind="logoText">德</span>
+      <span class="brand-text"><strong>接單表</strong><small data-bind="shopName">阿德師冷氣水電</small></span>
+    </div>
+    <div class="appbar-today">
+      <span class="today-label">今天</span>
+      <strong id="todayLabel"></strong>
+    </div>
+  </div>
+</header>
+
+<main class="wrap admin-main">
+  <div class="admin-side">
+    <section class="stats" id="stats" aria-label="今天與本週摘要"></section>
+
+    <section class="panel route" aria-labelledby="routeTitle">
+      <div class="panel-head">
+        <h2 id="routeTitle"><i data-icon="route"></i>今天的路線</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="copyRoute"><i data-icon="copy"></i>複製整天行程</button>
+      </div>
+      <ol class="route-list" id="routeList"></ol>
+    </section>
+  </div>
+
+  <div class="admin-list">
+    <div class="web-alert" id="webAlert" hidden></div>
+    <div class="list-head">
+      <h2>預約清單</h2>
+      <div class="filters" id="filters" role="tablist" aria-label="依狀態篩選"></div>
+    </div>
+    <div id="list"></div>
+  </div>
+</main>
+
+<footer class="admin-foot">
+  <div class="wrap admin-foot-in">
+    <button type="button" class="btn btn-ghost" id="resetBtn"><i data-icon="refresh"></i>重設示範資料</button>
+    <p>示範資料只存在這台手機或電腦的瀏覽器裡，不會上傳。正式版可以改存到 Google 試算表或雲端資料庫，師傅和老闆娘的手機都看得到。</p>
+    <a class="admin-back" href="index.html"><i data-icon="back"></i>回店家網站</a>
+  </div>
+</footer>
+
+<!-- 傳 LINE 確認 -->
+<div class="sheet-backdrop" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">傳 LINE 跟客人確認時間</h2>
+      <button type="button" class="icon-btn" id="sheetClose" aria-label="關閉"><i data-icon="x"></i></button>
+    </div>
+    <p class="sheet-who" id="sheetWho"></p>
+    <div class="sheet-row">
+      <label class="field">
+        <span class="field-label">到府日期</span>
+        <select id="cfDate"></select>
+      </label>
+      <label class="field">
+        <span class="field-label">大約幾點到</span>
+        <input id="cfTime" autocomplete="off">
+      </label>
+    </div>
+    <div class="quick-times" id="cfQuick" aria-label="常用時間"></div>
+    <label class="field">
+      <span class="field-label">訊息內容 <em>可以直接改</em></span>
+      <textarea id="cfMsg" rows="4"></textarea>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="cfMark">
+      <span>傳出後把這筆改成「已排定」，排進那天的路線</span>
+    </label>
+    <a class="btn btn-line btn-block btn-lg" id="cfSend" target="_blank" rel="noopener"><i data-icon="chat"></i>用 LINE 傳給客人</a>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-ghost" id="cfCopy"><i data-icon="copy"></i>複製訊息</button>
+      <button type="button" class="btn btn-ghost" id="cfCancel">取消</button>
+    </div>
+    <p class="sheet-tip">按下綠色按鈕會打開 LINE，選客人的聊天室送出就好。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

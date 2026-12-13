@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系統示範</title>
+<meta name="description" content="預約、排程、店家網站的示範版本">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #f6f7f5;
+    --card: #ffffff;
+    --text: #1d2420;
+    --muted: #5d6862;
+    --line: #e2e6e3;
+    --accent: #1f7a4d;
+    --accent2: #1d5fa8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141816;
+      --card: #1d2320;
+      --text: #e9eeeb;
+      --muted: #a3ada7;
+      --line: #2e3632;
+      --accent: #4cc38a;
+      --accent2: #6aa7ee;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  .card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .card:hover { border-color: var(--accent); }
+  .tag { display: inline-block; font-size: 14px; font-weight: 600; padding: 2px 10px; border-radius: 999px; color: #fff; }
+  .tag.green { background: var(--accent); }
+  .tag.blue { background: var(--accent2); }
+  .card h2 { font-size: 20px; margin: 10px 0 6px; }
+  .card p { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .links a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .card.blue .links a.primary { background: var(--accent2); border-color: var(--accent2); }
+  footer { color: var(--muted); font-size: 14px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>系統示範</h1>
+  <p class="lead">以下店名與資料都是虛構的，用來示範系統做好之後的樣子。可以直接用手機操作。</p>
+
+  <div class="card">
+    <span class="tag green">農業・代噴</span>
+    <h2>無人機代噴預約＋派工排程</h2>
+    <p>農民用手機預約、即時估價；業者一個畫面就能分派飛手，遇到下雨可以一鍵延期並通知農民。</p>
+    <div class="links">
+      <a class="primary" href="spray/index.html">農民預約畫面</a>
+      <a href="spray/admin.html">業者派工台</a>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <span class="tag blue">師傅・店家</span>
+    <h2>冷氣水電店家網站＋LINE 預約</h2>
+    <p>客人用手機看服務和參考價，線上預約後直接傳到師傅的 LINE；師傅有自己的接單表和每日路線。</p>
+    <div class="links">
+      <a class="primary" href="aircon/index.html">店家網站</a>
+      <a href="aircon/admin.html">師傅接單表</a>
+    </div>
+  </div>
+
+  <footer>示範資料只存在你自己的瀏覽器裡，不會傳到任何地方。</footer>
+</main>
+</body>
+</html>

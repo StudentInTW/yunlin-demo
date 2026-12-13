@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17523a">
+<meta name="color-scheme" content="light">
+<title>好收成無人機代噴｜手機預約噴藥（示範版）</title>
+<meta name="description" content="選作物、填幾分地、挑日子，馬上看到估價。這是示範版，店名與資料都是虛構的。">
+<meta property="og:title" content="好收成無人機代噴｜手機預約噴藥（示範版）">
+<meta property="og:description" content="選作物、填幾分地、挑日子，馬上看到估價。這是示範版，店名與資料都是虛構的。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d6b43'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='3.5'/%3E%3Ccircle cx='23' cy='9' r='3.5'/%3E%3Ccircle cx='9' cy='23' r='3.5'/%3E%3Ccircle cx='23' cy='23' r='3.5'/%3E%3Cpath d='M11.5 11.5l2 2M20.5 11.5l-2 2M11.5 20.5l2-2M20.5 20.5l-2-2'/%3E%3C/g%3E%3Crect x='13' y='13' width='6' height='6' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="farmer">
+
+<div class="demo-strip demo-only" role="note"><b>示範版</b>店名、電話和預約資料都是虛構的</div>
+
+<div class="page">
+  <header class="hero">
+    <svg class="hero-art" viewBox="0 0 200 150" aria-hidden="true">
+      <g fill="#fff">
+        <circle cx="46" cy="60" r="2.4" opacity=".7"/><circle cx="55" cy="67" r="2" opacity=".6"/><circle cx="41" cy="77" r="2.6" opacity=".6"/>
+        <circle cx="59" cy="82" r="2.2" opacity=".5"/><circle cx="50" cy="92" r="2.6" opacity=".5"/><circle cx="36" cy="98" r="2.2" opacity=".45"/>
+        <circle cx="64" cy="101" r="2.4" opacity=".4"/><circle cx="46" cy="112" r="2.2" opacity=".4"/><circle cx="57" cy="120" r="2.4" opacity=".35"/>
+        <circle cx="32" cy="121" r="2" opacity=".3"/><circle cx="68" cy="125" r="2" opacity=".3"/><circle cx="44" cy="134" r="2.2" opacity=".25"/>
+        <circle cx="154" cy="60" r="2.4" opacity=".7"/><circle cx="145" cy="67" r="2" opacity=".6"/><circle cx="159" cy="77" r="2.6" opacity=".6"/>
+        <circle cx="141" cy="82" r="2.2" opacity=".5"/><circle cx="150" cy="92" r="2.6" opacity=".5"/><circle cx="164" cy="98" r="2.2" opacity=".45"/>
+        <circle cx="136" cy="101" r="2.4" opacity=".4"/><circle cx="154" cy="112" r="2.2" opacity=".4"/><circle cx="143" cy="120" r="2.4" opacity=".35"/>
+        <circle cx="168" cy="121" r="2" opacity=".3"/><circle cx="132" cy="125" r="2" opacity=".3"/><circle cx="156" cy="134" r="2.2" opacity=".25"/>
+      </g>
+      <g stroke="#fff" stroke-linecap="round" fill="none">
+        <ellipse cx="40" cy="22" rx="30" ry="5" stroke-width="2.5" fill="rgba(255,255,255,.18)"/>
+        <ellipse cx="160" cy="22" rx="30" ry="5" stroke-width="2.5" fill="rgba(255,255,255,.18)"/>
+        <path d="M40 22v14M160 22v14" stroke-width="3"/>
+        <path d="M40 38h120" stroke-width="5"/>
+        <path d="M80 54l-8 16M120 54l8 16M66 70h14M120 70h14" stroke-width="3"/>
+        <path d="M46 40v8M154 40v8" stroke-width="3"/>
+      </g>
+      <rect x="70" y="30" width="60" height="24" rx="9" fill="#fff"/>
+      <path d="M86 54h28l-4 11H90z" fill="rgba(255,255,255,.75)"/>
+      <circle cx="100" cy="42" r="4" fill="#1d6b43"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="8" r="4.5"/><circle cx="24" cy="8" r="4.5"/><circle cx="8" cy="24" r="4.5"/><circle cx="24" cy="24" r="4.5"/><path d="M11.3 11.3l2.4 2.4M20.7 11.3l-2.4 2.4M11.3 20.7l2.4-2.4M20.7 20.7l-2.4-2.4"/><rect x="12.5" y="12.5" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg></span>
+        <span>
+          <span class="brand-name"><span data-cfg="shopName">好收成無人機代噴</span><span class="badge-demo demo-only">示範版</span></span>
+          <span class="brand-sub">服務雲林 <span id="townCount">20</span> 個鄉鎮市</span>
+        </span>
+      </div>
+      <h1 class="hero-title" id="heroTitle">手機預約噴藥，<br>不用一直打電話</h1>
+      <ul class="perks">
+        <li><span id="perkIco1"></span>每分地 <b id="perkPrice">NT$250</b></li>
+        <li><span id="perkIco2"></span><b id="perkHours">2</b> 小時內回覆</li>
+        <li><span id="perkIco3"></span>下雨會主動通知改期</li>
+      </ul>
+      <a class="btn btn-call" data-tel href="tel:050000000"><span id="callIco"></span>打電話 <span data-cfg="phone">05-000-0000</span></a>
+    </div>
+  </header>
+
+  <main class="main">
+    <form id="bookForm" class="card form-card" novalidate autocomplete="off">
+      <h2 class="form-title">預約噴藥</h2>
+      <p class="form-lead">照順序填，大約 1 分鐘。</p>
+
+      <div class="step" id="step-crop" role="radiogroup" aria-labelledby="lbl-crop">
+        <div class="step-label" id="lbl-crop"><span class="num">1</span>種什麼作物？</div>
+        <div class="chips" id="cropChips"></div>
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="step" id="step-area">
+        <label class="step-label" for="area"><span class="num">2</span>幾分地？</label>
+        <div class="area-row">
+          <button type="button" class="step-btn" data-step="-1" aria-label="少 1 分地">−</button>
+          <div class="area-input">
+            <input id="area" name="area" type="text" inputmode="decimal" enterkeyhint="next" placeholder="例如 12" aria-describedby="priceHint">
+            <span class="unit">分地</span>
+          </div>
+          <button type="button" class="step-btn" data-step="1" aria-label="多 1 分地">＋</button>
+        </div>
+        <p class="hint" id="priceHint">1 甲 = 10 分地，可以填小數，例如 3.5。</p>
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="step" id="step-town">
+        <label class="step-label" for="town"><span class="num">3</span>田在哪裡？</label>
+        <div class="select-wrap"><select id="town" name="town" required></select></div>
+        <input id="place" name="place" type="text" enterkeyhint="next" placeholder="地標或地段，例如：農會倉庫後面那片" aria-label="田的位置說明">
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="step" id="step-date" role="group" aria-labelledby="lbl-date">
+        <div class="step-label" id="lbl-date"><span class="num">4</span>哪一天來噴？</div>
+        <div class="date-strip" id="dateStrip" role="radiogroup" aria-label="日期"></div>
+        <div class="seg" role="radiogroup" aria-label="上午或下午">
+          <label class="seg-opt"><input type="radio" name="slot" value="am"><span>上午</span></label>
+          <label class="seg-opt"><input type="radio" name="slot" value="pm"><span>下午</span></label>
+        </div>
+        <p class="day-warn" id="dayWarn" hidden></p>
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="step" id="step-chem" role="radiogroup" aria-labelledby="lbl-chem">
+        <div class="step-label" id="lbl-chem"><span class="num">5</span>農藥誰準備？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="chem" value="self"><span><span class="opt-title">我自己準備</span><span class="opt-desc">噴之前把藥放在田邊就好</span></span></label>
+          <label class="opt"><input type="radio" name="chem" value="buy"><span><span class="opt-title">請你們代購</span><span class="opt-desc">藥錢另外算，確認時先跟你說多少</span></span></label>
+        </div>
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="step" id="step-contact" role="group" aria-labelledby="lbl-contact">
+        <div class="step-label" id="lbl-contact"><span class="num">6</span>怎麼聯絡你？</div>
+        <label class="field"><span class="field-name">稱呼</span><input id="name" name="name" type="text" enterkeyhint="next" placeholder="例如：王先生" autocomplete="name"></label>
+        <label class="field"><span class="field-name">電話或 LINE ID</span><input id="contact" name="contact" type="text" enterkeyhint="done" placeholder="手機號碼或 LINE ID"></label>
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="paybar">
+        <div class="paybar-inner">
+          <div class="paybar-est" aria-live="polite">
+            <span class="paybar-label">估價</span><span class="paybar-amt" id="estAmt">—</span>
+            <span class="paybar-note" id="estNote">填幾分地就會算</span>
+          </div>
+          <button type="submit" class="btn btn-primary paybar-btn">確定預約</button>
+        </div>
+      </div>
+    </form>
+
+    <section id="done" class="card done" hidden tabindex="-1" aria-labelledby="doneTitle">
+      <div class="done-icon" id="doneIco"></div>
+      <h2 id="doneTitle">預約好了！</h2>
+      <div class="done-id"><span>預約編號</span><strong id="doneId">HS-0000-00</strong></div>
+      <dl class="summary" id="doneList"></dl>
+      <p class="done-note"><span id="doneClock"></span><span>我們會在 <span id="doneHours">2</span> 小時內用 LINE 或電話跟你確認。</span></p>
+      <a id="doneLine" class="btn btn-line" href="#" target="_blank" rel="noopener"><span id="doneLineIco"></span>用 LINE 把預約傳給我們</a>
+      <a class="btn btn-ghost" data-tel href="tel:050000000">打電話給我們</a>
+      <button type="button" class="btn-text" id="again">再預約一塊田</button>
+      <a id="doneAdmin" class="demo-jump demo-only" href="admin.html">示範：去業者後台看這筆預約 →</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-shop"><span data-cfg="shopName">好收成無人機代噴</span>・<a data-tel href="tel:050000000"><span data-cfg="phone">05-000-0000</span></a></div>
+    <p class="foot-demo demo-only"><b>這是示範版</b>，資料只存在你的手機。正式版可以接 LINE 官方帳號和 Google 試算表。</p>
+    <div class="foot-links demo-only">
+      <a href="admin.html" class="foot-link">看業者後台（示範）→</a>
+      <button type="button" class="btn-text" id="resetBtn">重設示範資料</button>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17523a">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>好收成無人機代噴｜派工台（示範版）</title>
+<meta name="description" content="無人機代噴業者的派工台示範：看每天的預約、分派飛手、自動排程、下雨一鍵延期並用 LINE 通知農民。">
+<meta property="og:title" content="好收成無人機代噴｜派工台（示範版）">
+<meta property="og:description" content="看每天的預約、分派飛手、自動排程、下雨一鍵延期並用 LINE 通知農民。資料皆為虛構。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d6b43'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='3.5'/%3E%3Ccircle cx='23' cy='9' r='3.5'/%3E%3Ccircle cx='9' cy='23' r='3.5'/%3E%3Ccircle cx='23' cy='23' r='3.5'/%3E%3Cpath d='M11.5 11.5l2 2M20.5 11.5l-2 2M11.5 20.5l2-2M20.5 20.5l-2-2'/%3E%3C/g%3E%3Crect x='13' y='13' width='6' height='6' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin">
+
+<div class="admin-banner demo-only" role="note">
+  <span><span class="badge-demo">示範</span>這是業者看到的畫面（示範）</span>
+  <a href="index.html" class="banner-link">← 回農民頁</a>
+</div>
+
+<div class="wrap">
+  <div class="admin-top">
+    <header class="admin-head">
+      <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="8" r="4.5"/><circle cx="24" cy="8" r="4.5"/><circle cx="8" cy="24" r="4.5"/><circle cx="24" cy="24" r="4.5"/><path d="M11.3 11.3l2.4 2.4M20.7 11.3l-2.4 2.4M11.3 20.7l2.4-2.4M20.7 20.7l-2.4-2.4"/><rect x="12.5" y="12.5" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg></span>
+      <div>
+        <div class="admin-title" data-cfg="shopName">好收成無人機代噴</div>
+        <div class="admin-sub">派工台・<span id="pilotCount">3</span> 位飛手</div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm demo-only" id="resetBtn">重設示範資料</button>
+    </header>
+
+    <section aria-labelledby="statsTitle">
+      <div class="sec-head"><h2 class="sec-title" id="statsTitle">這 7 天</h2></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-label">預約</div><div class="stat-num" id="stCount">–</div></div>
+        <div class="stat"><div class="stat-label">總分地</div><div class="stat-num" id="stArea">–</div></div>
+        <div class="stat"><div class="stat-label">預估營收</div><div class="stat-num" id="stMoney">–</div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="days" aria-labelledby="daysTitle">
+    <div class="sec-head">
+      <h2 class="sec-title" id="daysTitle">選哪一天</h2>
+      <div class="week-nav">
+        <button type="button" class="icon-btn" id="prevWeek" aria-label="前 7 天"></button>
+        <span class="week-label" id="weekLabel"></span>
+        <button type="button" class="icon-btn" id="nextWeek" aria-label="後 7 天"></button>
+      </div>
+    </div>
+    <div class="day-chips" id="dayChips"></div>
+    <div class="legend" aria-hidden="true"><span><i class="lg-ok"></i>還有空</span><span><i class="lg-busy"></i>快滿</span><span><i class="lg-over"></i>超量</span></div>
+  </section>
+
+  <section class="day-panel" id="dayPanel" aria-labelledby="dayTitle">
+    <div class="day-head-row">
+      <div class="day-info">
+        <div class="day-top">
+          <h2 class="day-title" id="dayTitle"></h2>
+          <div id="dayPill"></div>
+        </div>
+        <div class="day-load" id="dayLoad"></div>
+        <div class="bar" id="dayBar"><i></i></div>
+      </div>
+      <div class="day-actions">
+        <button type="button" class="btn btn-primary" id="autoBtn"></button>
+        <button type="button" class="btn btn-rain" id="rainBtn"></button>
+      </div>
+    </div>
+    <div id="notice" aria-live="polite"></div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <footer class="admin-foot demo-only">
+    示範版：資料只存在這支手機（或這台電腦）的瀏覽器，不會傳到任何地方。<br>
+    正式版可以接 LINE 官方帳號自動通知農民，資料存在 Google 試算表。
+  </footer>
+</div>
+
+<div id="sheetRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
