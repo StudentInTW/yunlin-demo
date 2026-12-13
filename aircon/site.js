@@ -39,7 +39,7 @@
           '<p class="svc-desc">' + esc(s.desc) + "</p>" +
           '<div class="svc-foot"><div class="svc-price"><p><strong>' + esc(s.price) + "</strong>" +
           (s.unit ? "<span>" + esc(s.unit) + "</span>" : "") + "</p>" +
-          '<p class="svc-note">' + esc(C.priceNote) + "</p></div>" +
+          '<p class="svc-note">' + esc(s.note || C.priceNote) + "</p></div>" +
           '<button type="button" class="svc-book" data-pick="' + esc(s.id) + '">預約' + icon("arrow") + "</button></div>" +
           "</article>";
       }).join("") + "</div></div>";

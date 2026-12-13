@@ -49,6 +49,9 @@ window.SHOP_CONFIG = {
   // group：aircon = 冷氣、plumbing = 水電
   // icon：split 分離式、window 窗型、tool 扳手、thermo 溫度計、drop 水滴、bolt 閃電、flame 火焰
   // askUnits：true 的話，預約表單會問「冷氣台數」
+  // note：（選填）這一項價格下方的小字；沒填就用 priceNote。
+  //   固定做法的服務（清洗、安裝）標「起」價；要看現場的（修理、抓漏）只標到府檢查費＋折抵說明。
+  //   師傅不想公開價格的話，price 寫 "現場報價"、unit 留空即可。
   groups: { aircon: "冷氣", plumbing: "水電" },
   priceNote: "參考價，現場看過再報價",
   services: [
@@ -69,22 +72,22 @@ window.SHOP_CONFIG = {
     },
     {
       id: "ac-repair", group: "aircon", icon: "thermo", askUnits: true,
-      name: "冷氣不冷檢修", price: "NT$600 起", unit: "檢測費",
+      name: "冷氣不冷檢修", price: "NT$600", unit: "到府檢查費", note: "決定修理就折抵，修理費看過再報價",
       desc: "冷氣不冷、滴水、有怪聲、遙控沒反應，到府找原因。"
     },
     {
       id: "leak", group: "plumbing", icon: "drop", askUnits: false,
-      name: "漏水抓漏", price: "NT$1,500 起", unit: "",
+      name: "漏水抓漏", price: "NT$1,000", unit: "到府檢查費", note: "決定施工就折抵，工程費看過再報價",
       desc: "天花板滲水、牆壁壁癌、水費突然變高，先抓漏再修。"
     },
     {
       id: "electric", group: "plumbing", icon: "bolt", askUnits: false,
-      name: "跳電與配線", price: "NT$800 起", unit: "",
+      name: "跳電與配線", price: "NT$500", unit: "到府檢查費", note: "決定施工就折抵，工程費看過再報價",
       desc: "一開冷氣就跳電、插座燒焦、要加迴路或換開關。"
     },
     {
       id: "heater", group: "plumbing", icon: "flame", askUnits: false,
-      name: "熱水器維修", price: "NT$800 起", unit: "",
+      name: "熱水器維修", price: "NT$500", unit: "到府檢查費", note: "決定修理就折抵，修理費看過再報價",
       desc: "熱水器沒熱水、點不著、水忽冷忽熱，修理或換新。"
     }
   ],
